@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ragamaliga S — AI & Full-Stack Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#F5F0E8;
+  --cream2:#EDE8DC;
+  --forest:#0D2818;
+  --forest2:#1A3D28;
+  --forest3:#224D34;
+  --gold:#C8A45A;
+  --gold2:#E8C27A;
+  --text-dark:#0D1A10;
+  --text-mid:#3D5245;
+  --text-light:#7A9080;
+  --ff-serif:'DM Serif Display',serif;
+  --ff-sans:'DM Sans',sans-serif;
+  --ff-mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--text-dark);
+  font-family:var(--ff-sans);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 5vw;
+  background:rgba(245,240,232,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(13,40,24,0.1);
+}
+.nav-wordmark{
+  font-family:var(--ff-serif);font-size:1.3rem;
+  color:var(--forest);text-decoration:none;letter-spacing:-0.01em;
+}
+.nav-wordmark em{color:var(--gold);font-style:normal;}
+nav ul{list-style:none;display:flex;gap:2.2rem;}
+nav ul a{
+  color:var(--text-mid);text-decoration:none;
+  font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+nav ul a:hover{color:var(--forest);}
+.nav-cta{
+  background:var(--forest);color:var(--cream);
+  padding:0.5rem 1.2rem;border-radius:100px;
+  font-size:0.82rem;font-weight:600;text-decoration:none;
+  transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--forest2);}
+
+/* HERO — SPLIT LAYOUT */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:5rem;
+}
+.hero-left{
+  background:var(--forest);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 5vw 4rem 6vw;
+  position:relative;overflow:hidden;
+}
+.hero-left::after{
+  content:'';position:absolute;
+  bottom:-80px;right:-80px;
+  width:300px;height:300px;border-radius:50%;
+  border:40px solid rgba(200,164,90,0.12);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(200,164,90,0.15);
+  border:1px solid rgba(200,164,90,0.3);
+  color:var(--gold2);
+  font-family:var(--ff-mono);font-size:0.72rem;letter-spacing:0.1em;
+  padding:0.35rem 0.9rem;border-radius:100px;
+  margin-bottom:2.2rem;width:fit-content;
+}
+.hero-badge::before{content:'●';font-size:0.5rem;animation:blink 1.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-name{
+  font-family:var(--ff-serif);
+  font-size:clamp(2.6rem,4.5vw,4rem);
+  color:#F5F0E8;
+  line-height:1.08;letter-spacing:-0.02em;
+  margin-bottom:0.4rem;
+}
+.hero-name-sub{
+  font-family:var(--ff-serif);font-style:italic;
+  font-size:clamp(1.4rem,2.5vw,2.2rem);
+  color:var(--gold);line-height:1.1;
+  margin-bottom:2rem;
+}
+.hero-desc{
+  color:rgba(245,240,232,0.65);
+  font-size:0.92rem;font-weight:300;line-height:1.8;
+  max-width:400px;margin-bottom:2.5rem;
+}
+.hero-desc strong{color:var(--gold2);font-weight:500;}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.btn-gold{
+  background:var(--gold);color:var(--forest);
+  padding:0.7rem 1.6rem;border-radius:100px;
+  font-weight:600;font-size:0.88rem;text-decoration:none;
+  transition:background 0.2s,transform 0.2s;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-ghost{
+  background:transparent;color:rgba(245,240,232,0.8);
+  padding:0.7rem 1.6rem;border-radius:100px;
+  border:1px solid rgba(245,240,232,0.25);
+  font-size:0.88rem;text-decoration:none;
+  transition:border-color 0.2s,color 0.2s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+.hero-right{
+  background:var(--cream);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 6vw 4rem 5vw;gap:2rem;
+}
+.stat-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  border:1px solid rgba(13,40,24,0.12);border-radius:16px;overflow:hidden;
+}
+.stat-cell{
+  padding:1.5rem 1.5rem;background:var(--cream);
+  border-right:1px solid rgba(13,40,24,0.08);
+  border-bottom:1px solid rgba(13,40,24,0.08);
+}
+.stat-cell:nth-child(2){border-right:none;}
+.stat-cell:nth-child(3){border-bottom:none;}
+.stat-cell:nth-child(4){border-right:none;border-bottom:none;}
+.stat-num{
+  font-family:var(--ff-serif);font-size:2.4rem;
+  color:var(--forest);line-height:1;margin-bottom:0.3rem;
+}
+.stat-num em{color:var(--gold);font-style:normal;}
+.stat-label{font-size:0.78rem;color:var(--text-light);font-weight:500;letter-spacing:0.04em;}
+
+.hero-terminal{
+  background:var(--forest);border-radius:14px;padding:1.25rem 1.5rem;
+  font-family:var(--ff-mono);font-size:0.8rem;
+}
+.terminal-top{
+  display:flex;gap:6px;align-items:center;margin-bottom:1rem;
+  padding-bottom:0.75rem;border-bottom:1px solid rgba(245,240,232,0.08);
+}
+.dot{width:10px;height:10px;border-radius:50%;}
+.dot.r{background:#FF5F57;}.dot.y{background:#FEBC2E;}.dot.g{background:#28C840;}
+.t-line{margin:0.2rem 0;color:rgba(245,240,232,0.55);}
+.t-line .t-cmd{color:var(--gold2);}
+.t-line .t-out{color:#8DB87F;}
+.t-line .t-cursor{display:inline-block;width:8px;height:14px;background:var(--gold2);vertical-align:middle;animation:blink 1s step-start infinite;}
+
+/* ABOUT STRIP */
+#about{
+  background:var(--forest);
+  padding:4rem 6vw;
+  display:flex;align-items:center;gap:4rem;flex-wrap:wrap;
+}
+.about-quote{
+  flex:1;min-width:280px;
+  font-family:var(--ff-serif);font-size:clamp(1.3rem,2.5vw,1.8rem);
+  font-style:italic;color:var(--cream);line-height:1.4;
+}
+.about-quote span{color:var(--gold);}
+.about-tags{flex:1;min-width:280px;display:flex;flex-wrap:wrap;gap:0.6rem;}
+.atag{
+  background:rgba(200,164,90,0.12);border:1px solid rgba(200,164,90,0.25);
+  color:var(--gold2);font-family:var(--ff-mono);font-size:0.74rem;
+  padding:0.4rem 0.9rem;border-radius:100px;
+}
+
+/* SECTION SHARED */
+section{padding:5rem 6vw;}
+.sec-eyebrow{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;
+  margin-bottom:0.5rem;
+}
+.sec-title{
+  font-family:var(--ff-serif);
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--forest);line-height:1.1;letter-spacing:-0.02em;
+  margin-bottom:3rem;
+}
+.sec-title em{color:var(--gold);font-style:italic;}
+
+/* SKILLS */
+#skills{background:var(--cream2);}
+.skills-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;}
+.sk-card{
+  border:1px solid rgba(13,40,24,0.1);
+  border-radius:16px;background:var(--cream);
+  padding:1.6rem;
+  transition:transform 0.22s,box-shadow 0.22s,border-color 0.22s;
+}
+.sk-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 10px 30px rgba(13,40,24,0.08);}
+.sk-head{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.1rem;}
+.sk-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--forest);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.sk-title{font-weight:600;font-size:0.9rem;color:var(--forest);}
+.sk-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.sk-tag{
+  background:rgba(13,40,24,0.06);
+  color:var(--text-mid);font-family:var(--ff-mono);font-size:0.7rem;
+  padding:0.25rem 0.6rem;border-radius:6px;
+}
+
+/* EXPERIENCE */
+#experience{background:var(--cream);}
+.exp-wrap{display:grid;grid-template-columns:200px 1fr;gap:0 3rem;}
+.exp-sidebar{padding-top:0.3rem;}
+.exp-year{
+  font-family:var(--ff-mono);font-size:0.75rem;
+  color:var(--text-light);letter-spacing:0.06em;
+  position:sticky;top:7rem;
+}
+.exp-entry{
+  border-left:2px solid rgba(13,40,24,0.12);
+  padding-left:2rem;padding-bottom:3rem;position:relative;
+}
+.exp-entry::before{
+  content:'';position:absolute;left:-7px;top:5px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--cream);
+}
+.exp-entry:last-child{border-left:2px dashed rgba(13,40,24,0.08);}
+.exp-company{font-family:var(--ff-serif);font-size:1.35rem;color:var(--forest);line-height:1.2;margin-bottom:0.25rem;}
+.exp-role-line{display:flex;align-items:center;gap:1rem;margin-bottom:0.2rem;}
+.exp-role{font-weight:600;font-size:0.88rem;color:var(--gold);}
+.exp-date{font-family:var(--ff-mono);font-size:0.73rem;color:var(--text-light);}
+.exp-duties{list-style:none;margin-top:0.9rem;}
+.exp-duties li{
+  font-size:0.88rem;color:var(--text-mid);padding:0.3rem 0;
+  padding-left:1.1rem;position:relative;line-height:1.65;
+}
+.exp-duties li::before{content:'→';position:absolute;left:0;color:var(--gold);}
+
+/* PROJECTS */
+#projects{background:var(--forest);}
+#projects .sec-title{color:var(--cream);}
+#projects .sec-eyebrow{color:var(--gold);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.proj-card{
+  background:rgba(245,240,232,0.05);
+  border:1px solid rgba(245,240,232,0.1);
+  border-radius:16px;padding:1.8rem;
+  display:flex;flex-direction:column;
+  transition:border-color 0.22s,background 0.22s,transform 0.22s;
+}
+.proj-card:hover{
+  border-color:var(--gold);
+  background:rgba(245,240,232,0.08);
+  transform:translateY(-4px);
+}
+.proj-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.proj-num{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  color:var(--gold);letter-spacing:0.12em;
+}
+.proj-live{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  color:var(--gold);text-decoration:none;
+  border:1px solid rgba(200,164,90,0.3);
+  padding:0.25rem 0.6rem;border-radius:6px;
+  transition:border-color 0.2s;
+}
+.proj-live:hover{border-color:var(--gold);}
+.proj-name{
+  font-family:var(--ff-serif);font-size:1.2rem;
+  color:var(--cream);margin-bottom:0.6rem;line-height:1.25;
+}
+.proj-desc{font-size:0.85rem;color:rgba(245,240,232,0.55);flex:1;margin-bottom:1.2rem;line-height:1.75;}
+.proj-stat{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  color:#8DB87F;margin-bottom:0.9rem;
+}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.proj-tag{
+  background:rgba(245,240,232,0.06);color:rgba(245,240,232,0.5);
+  font-family:var(--ff-mono);font-size:0.68rem;
+  padding:0.22rem 0.55rem;border-radius:5px;
+  border:1px solid rgba(245,240,232,0.08);
+}
+
+/* EDUCATION */
+#education{background:var(--cream2);}
+.edu-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.edu-card{
+  background:var(--cream);border:1px solid rgba(13,40,24,0.1);
+  border-radius:16px;padding:1.8rem;position:relative;overflow:hidden;
+}
+.edu-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--forest),var(--gold));
+}
+.edu-deg{font-family:var(--ff-serif);font-size:1.05rem;color:var(--forest);margin-bottom:0.35rem;line-height:1.3;}
+.edu-inst{font-size:0.83rem;color:var(--text-mid);margin-bottom:0.6rem;}
+.edu-score{
+  font-family:var(--ff-mono);font-size:0.88rem;
+  color:var(--gold);font-weight:500;
+}
+.edu-yr{font-family:var(--ff-mono);font-size:0.73rem;color:var(--text-light);margin-top:0.25rem;}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--cream);}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.ach-card{
+  display:flex;gap:1rem;
+  padding:1.2rem 1.4rem;
+  background:var(--cream2);
+  border-radius:12px;border:1px solid rgba(13,40,24,0.08);
+  transition:border-color 0.2s;
+}
+.ach-card:hover{border-color:var(--gold);}
+.ach-ic{
+  width:36px;height:36px;flex-shrink:0;
+  background:var(--forest);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.ach-body strong{display:block;font-size:0.87rem;color:var(--forest);font-weight:600;margin-bottom:0.2rem;}
+.ach-body span{font-size:0.8rem;color:var(--text-light);}
+
+/* CONTACT */
+#contact{
+  background:var(--forest);
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  padding:5rem 6vw;
+}
+.contact-left .sec-title{color:var(--cream);}
+.contact-left .sec-eyebrow{color:var(--gold);}
+.contact-left p{color:rgba(245,240,232,0.6);font-size:0.92rem;line-height:1.8;}
+.contact-links{display:flex;flex-direction:column;gap:0.9rem;}
+.clink{
+  display:flex;align-items:center;gap:0.85rem;
+  padding:1rem 1.3rem;
+  border:1px solid rgba(245,240,232,0.1);border-radius:12px;
+  color:rgba(245,240,232,0.75);text-decoration:none;font-size:0.88rem;
+  transition:border-color 0.2s,background 0.2s,color 0.2s;
+}
+.clink:hover{border-color:var(--gold);background:rgba(200,164,90,0.08);color:var(--gold);}
+.clink-icon{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(245,240,232,0.06);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.clink-text strong{display:block;font-weight:600;font-size:0.8rem;color:rgba(245,240,232,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.1rem;}
+
+footer{
+  background:var(--forest);
+  border-top:1px solid rgba(245,240,232,0.08);
+  padding:1.5rem 6vw;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--ff-mono);font-size:0.74rem;color:rgba(245,240,232,0.3);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.fu{animation:fadeUp 0.7s ease both;}
+.d1{animation-delay:0.1s;}.d2{animation-delay:0.22s;}
+.d3{animation-delay:0.34s;}.d4{animation-delay:0.46s;}.d5{animation-delay:0.58s;}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  #hero{grid-template-columns:1fr;}
+  .hero-left{padding:4rem 5vw 3rem;}
+  .hero-right{padding:3rem 5vw;}
+  #contact{grid-template-columns:1fr;}
+  .exp-wrap{grid-template-columns:1fr;}
+  .exp-sidebar{display:none;}
+  nav ul{display:none;}
+}
+@media(prefers-reduced-motion:reduce){.fu,.t-cursor,.hero-badge::before{animation:none;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-wordmark" href="#hero">Raga<em>maliga</em></a>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:ragadeva051@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- LEFT: dark forest -->
+  <div class="hero-left">
+    <div class="hero-badge fu d1">Available for opportunities</div>
+    <h1 class="hero-name fu d2">Ragamaliga S</h1>
+    <p class="hero-name-sub fu d2">AI &amp; Full-Stack Engineer</p>
+    <p class="hero-desc fu d3">
+      Production engineer at <strong>Simplita.ai</strong> — building
+      <strong>LLM-powered apps</strong>, RAG pipelines, and secure REST APIs
+      with FastAPI, React.js &amp; PostgreSQL.
+    </p>
+    <div class="hero-btns fu d4">
+      <a href="#projects" class="btn-gold">View My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Talk →</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: cream -->
+  <div class="hero-right">
+    <!-- Stats grid -->
+    <div class="stat-row fu d2">
+      <div class="stat-cell">
+        <div class="stat-num">92<em>%</em></div>
+        <div class="stat-label">B.E. CGPA</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1<em>st</em></div>
+        <div class="stat-label">Anna University Rank</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">30<em>%</em></div>
+        <div class="stat-label">NLP Accuracy Gain</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">2<em>+</em></div>
+        <div class="stat-label">Live Productions</div>
+      </div>
+    </div>
+
+    <!-- Terminal card -->
+    <div class="hero-terminal fu d4">
+      <div class="terminal-top">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span style="font-size:0.72rem;color:rgba(245,240,232,0.3);margin-left:0.5rem;">ragamaliga ~ portfolio</span>
+      </div>
+      <div class="t-line"><span class="t-cmd">$ </span>whoami</div>
+      <div class="t-line"><span class="t-out">Full-Stack &amp; AI Engineer @ Simplita.ai</span></div>
+      <div class="t-line" style="margin-top:0.6rem;"><span class="t-cmd">$ </span>skills --top</div>
+      <div class="t-line"><span class="t-out">FastAPI · React.js · LLM · RAG · PostgreSQL</span></div>
+      <div class="t-line" style="margin-top:0.6rem;"><span class="t-cmd">$ </span>status</div>
+      <div class="t-line"><span class="t-out">🟢 Open to exciting opportunities</span></div>
+      <div class="t-line" style="margin-top:0.4rem;"><span class="t-cmd">$ </span><span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div id="about">
+  <p class="about-quote">"I build intelligent products that <span>ship to production</span> — not just demos."</p>
+  <div class="about-tags">
+    <span class="atag">LLM Integration</span>
+    <span class="atag">RAG Pipelines</span>
+    <span class="atag">AI Agents</span>
+    <span class="atag">JWT + RBAC</span>
+    <span class="atag">REST APIs</span>
+    <span class="atag">Supabase</span>
+    <span class="atag">OpenAI APIs</span>
+    <span class="atag">Research Published</span>
+    <span class="atag">Anna University 1st Rank</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="sec-eyebrow">What I work with</p>
+  <h2 class="sec-title">Technical <em>Skills</em></h2>
+  <div class="skills-layout">
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon">🧠</div>
+        <div class="sk-title">AI &amp; Generative AI</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">LLM Integration</span><span class="sk-tag">RAG Pipelines</span>
+        <span class="sk-tag">AI Agents</span><span class="sk-tag">Prompt Engineering</span>
+        <span class="sk-tag">OpenAI APIs</span><span class="sk-tag">NLP</span>
+        <span class="sk-tag">Workflow Automation</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon">⚙️</div>
+        <div class="sk-title">Backend &amp; APIs</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">Python</span><span class="sk-tag">FastAPI</span>
+        <span class="sk-tag">REST APIs</span><span class="sk-tag">Webhooks</span>
+        <span class="sk-tag">JWT Auth</span><span class="sk-tag">RBAC</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon">🎨</div>
+        <div class="sk-title">Frontend</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">React.js</span><span class="sk-tag">JavaScript</span>
+        <span class="sk-tag">HTML5</span><span class="sk-tag">CSS3</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon">🗄️</div>
+        <div class="sk-title">Databases</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">PostgreSQL</span><span class="sk-tag">MySQL</span>
+        <span class="sk-tag">Supabase</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon">🛠️</div>
+        <div class="sk-title">Tools</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">Git</span><span class="sk-tag">GitHub</span>
+        <span class="sk-tag">Postman</span><span class="sk-tag">VS Code</span>
+        <span class="sk-tag">Cursor</span><span class="sk-tag">GitHub Copilot</span>
+        <span class="sk-tag">Power BI</span>
+      </div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-head">
+        <div class="sk-icon">💻</div>
+        <div class="sk-title">Languages</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">Python</span><span class="sk-tag">JavaScript</span>
+        <span class="sk-tag">C</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="sec-eyebrow">Career timeline</p>
+  <h2 class="sec-title">Work <em>Experience</em></h2>
+  <div class="exp-wrap">
+    <div class="exp-sidebar">
+      <div class="exp-year">2025 — Present</div>
+    </div>
+    <div>
+      <div class="exp-entry">
+        <div class="exp-company">Simplita.ai</div>
+        <div class="exp-role-line">
+          <span class="exp-role">Software Engineer Trainee</span>
+          <span class="exp-date">Feb 2026 – Present</span>
+        </div>
+        <ul class="exp-duties">
+          <li>Develop and deploy production-grade full-stack apps using Python, FastAPI, React.js, PostgreSQL, MySQL &amp; Supabase.</li>
+          <li>Build AI-powered automation workflows integrating LLMs, RAG pipelines, and AI Agents for intelligent feature delivery.</li>
+          <li>Design secure REST APIs with JWT Authentication and RBAC; integrate third-party APIs and webhooks.</li>
+          <li>Contribute to QA processes and production releases.</li>
+        </ul>
+      </div>
+      <div class="exp-entry">
+        <div class="exp-company">Excellent Software Solutions</div>
+        <div class="exp-role-line">
+          <span class="exp-role">Frontend Developer Intern</span>
+          <span class="exp-date">Jun 2025 – Sep 2025</span>
+        </div>
+        <ul class="exp-duties">
+          <li>Built a responsive job portal using React.js with reusable component architecture.</li>
+          <li>Integrated REST APIs and implemented dynamic search and filtering capabilities.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="sec-eyebrow">Selected work</p>
+  <h2 class="sec-title">Featured <em>Projects</em></h2>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-num">01</span>
+        <a class="proj-live" href="https://vitalityresearchcenter.com/" target="_blank">↗ Live</a>
+      </div>
+      <div class="proj-name">Vitality Research Centre Website</div>
+      <div class="proj-desc">Full-stack research platform with REST API and Supabase integration, authentication system, and managed production deployments.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span>
+        <span class="proj-tag">React.js</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Supabase</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top">
+        <span class="proj-num">02</span>
+        <a class="proj-live" href="https://vitalityapp.simplita.ai/" target="_blank">↗ Live</a>
+      </div>
+      <div class="proj-name">Vitality — AI Fitness &amp; Nutrition</div>
+      <div class="proj-desc">AI-powered wellness platform with backend APIs, LLM-driven features, auth systems, and health data modules through iterative releases.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">FastAPI</span><span class="proj-tag">React.js</span>
+        <span class="proj-tag">Supabase</span><span class="proj-tag">LLM Integration</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top"><span class="proj-num">03</span></div>
+      <div class="proj-name">Automated Financial Document Analysis</div>
+      <div class="proj-stat">↑ 30% improvement in analysis accuracy</div>
+      <div class="proj-desc">NLP-based system to classify financial document types. Research paper published at ICNEXT'25.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">React.js</span><span class="proj-tag">JavaScript</span>
+        <span class="proj-tag">NLP</span><span class="proj-tag">ICNEXT'25</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-top"><span class="proj-num">04</span></div>
+      <div class="proj-name">Data Insights on Organ Donation</div>
+      <div class="proj-desc">Dynamic dashboards visualising donor and organ availability trends, enhancing decision-making through interactive analytics.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Power BI</span><span class="proj-tag">Excel</span>
+        <span class="proj-tag">Snowflake</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="sec-eyebrow">Academic background</p>
+  <h2 class="sec-title">Education</h2>
+  <div class="edu-layout">
+    <div class="edu-card">
+      <div class="edu-deg">B.E. Computer Science &amp; Engineering</div>
+      <div class="edu-inst">Mailam Engineering College</div>
+      <div class="edu-score">CGPA: 92%</div>
+      <div class="edu-yr">2021 – 2025</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-deg">HSC — State Board</div>
+      <div class="edu-inst">Government Model Girls Higher Secondary School</div>
+      <div class="edu-score">83.05%</div>
+      <div class="edu-yr">2021</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-deg">SSLC — State Board</div>
+      <div class="edu-inst">Saraswathi Matric Higher Secondary School</div>
+      <div class="edu-score">78%</div>
+      <div class="edu-yr">2019</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="sec-eyebrow">Recognition</p>
+  <h2 class="sec-title">Achievements &amp; <em>Certifications</em></h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-ic">🥇</div>
+      <div class="ach-body">
+        <strong>1st Rank — Anna University</strong>
+        <span>Semester exams 2023–24 &amp; 2024–25</span>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-ic">📰</div>
+      <div class="ach-body">
+        <strong>Research Paper — ICNEXT'25</strong>
+        <span>Automated Financial Document Analysis</span>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-ic">🎓</div>
+      <div class="ach-body">
+        <strong>Web Designing Certification</strong>
+        <span>Kaashiv Infotech</span>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-ic">🤖</div>
+      <div class="ach-body">
+        <strong>Machine Learning with Python</strong>
+        <span>Genesys Academy</span>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-ic">🏛️</div>
+      <div class="ach-body">
+        <strong>National Symposium</strong>
+        <span>UCE Tindivanam</span>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-ic">🌐</div>
+      <div class="ach-body">
+        <strong>Software Freedom Day Volunteer</strong>
+        <span>VGLUG Foundation (2024) · Wikisource Editor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="sec-eyebrow">Get in touch</p>
+    <h2 class="sec-title">Let's Build<br><em>Something</em></h2>
+    <p>Open to full-stack &amp; AI engineering roles. If you have an interesting challenge, let's talk.</p>
+  </div>
+  <div class="contact-links">
+    <a class="clink" href="mailto:ragadeva051@gmail.com">
+      <div class="clink-icon">📧</div>
+      <div class="clink-text"><strong>Email</strong>ragadeva051@gmail.com</div>
+    </a>
+    <a class="clink" href="https://linkedin.com/in/ragamaliga" target="_blank">
+      <div class="clink-icon">🔗</div>
+      <div class="clink-text"><strong>LinkedIn</strong>linkedin.com/in/ragamaliga</div>
+    </a>
+    <a class="clink" href="https://github.com/Ragamaliga-2004" target="_blank">
+      <div class="clink-icon">🐙</div>
+      <div class="clink-text"><strong>GitHub</strong>github.com/Ragamaliga-2004</div>
+    </a>
+    <a class="clink" href="tel:+918667294553">
+      <div class="clink-icon">📞</div>
+      <div class="clink-text"><strong>Phone</strong>+91 86672 94553</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Ragamaliga S</span>
+  <span>Built with HTML &amp; CSS · Chennai, India</span>
+</footer>
+
+</body>
+</html>
